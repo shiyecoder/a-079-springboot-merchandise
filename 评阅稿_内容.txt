@@ -1,0 +1,175 @@
+================================================================================
+文件: 评阅稿.doc
+================================================================================
+
+
+
+--- 表格 1 ---
+学    院： | 电子与信息工程学院
+姓    名： | 
+学    号： | 
+专    业： | 计算机科学与技术
+班    级： | 
+
+职    称： | 讲师
+企业导师： | 
+--- 表格结束 ---
+
+
+--- 表格 2 ---
+字段名 | 数据类型 | 主键 | 非空 | 注释
+user_id | BIGINT | √ | √ | 用户ID，自增
+phone | VARCHAR(11) | × | × | 手机号，唯一
+email | VARCHAR(50) | × | × | 邮箱，唯一
+password | VARCHAR(100) | × | √ | 密码，BCrypt加密
+nickname | VARCHAR(20) | × | √ | 用户昵称
+avatar | VARCHAR(255) | × | × | 头像URL
+status | TINYINT | × | √ | 状态：0-正常，1-禁用
+create_time | DATETIME | × | √ | 注册时间，默认当前时间
+--- 表格结束 ---
+
+
+--- 表格 3 ---
+字段名 | 数据类型 | 主键 | 非空 | 注释
+merchant_id | BIGINT | √ | √ | 商家ID，自增
+shop_name | VARCHAR(50) | × | √ | 店铺名称，唯一
+shop_avatar | VARCHAR(255) | × | × | 店铺头像URL
+business_license | VARCHAR(255) | × | √ | 营业执照URL
+contact_person | VARCHAR(20) | × | √ | 联系人
+contact_phone | VARCHAR(11) | × | √ | 联系电话
+email | VARCHAR(50) | × | × | 邮箱
+shop_status | TINYINT | × | √ | 店铺状态：0-待审核，1-正常，2-驳回，3-禁用
+audit_remark | VARCHAR(255) | × | × | 审核备注/驳回原因
+balance | DECIMAL(10,2) | × | √ | 店铺余额，默认0.00
+create_time | DATETIME | × | √ | 注册时间
+audit_time | DATETIME | × | × | 审核时间
+--- 表格结束 ---
+
+
+--- 表格 4 ---
+字段名 | 数据类型 | 主键 | 非空 | 注释
+category_id | BIGINT | √ | √ | 分类ID，自增
+category_name | VARCHAR(30) | × | √ | 分类名称
+parent_id | BIGINT | × | √ | 父分类ID，0-一级分类
+sort | INT | × | √ | 排序号，升序排列
+create_time | DATETIME | × | √ | 创建时间
+--- 表格结束 ---
+
+
+--- 表格 5 ---
+字段名 | 数据类型 | 主键 | 非空 | 注释
+goods_id | BIGINT | √ | √ | 商品ID，自增
+goods_name | VARCHAR(100) | × | √ | 商品名称
+category_id | BIGINT | × | √ | 分类ID，外键关联tb_category
+merchant_id | BIGINT | × | √ | 商家ID，外键关联tb_merchant
+price | DECIMAL(10,2) | × | √ | 商品单价
+stock | INT | × | √ | 商品库存
+intro | TEXT | × | × | 商品介绍
+image_url | VARCHAR(255) | × | √ | 商品主图URL
+audit_status | TINYINT | × | √ | 审核状态：0-待审核，1-通过，2-驳回
+shelf_status | TINYINT | × | √ | 上下架状态：0-下架，1-上架
+audit_remark | VARCHAR(255) | × | × | 审核备注/驳回原因
+publish_time | DATETIME | × | √ | 发布时间
+audit_time | DATETIME | × | × | 审核时间
+--- 表格结束 ---
+
+
+--- 表格 6 ---
+字段名 | 数据类型 | 主键 | 非空 | 注释
+order_id | VARCHAR(32) | √ | √ | 订单号，唯一（时间戳+用户ID+随机数）
+user_id | BIGINT | × | √ | 用户ID，外键关联tb_user
+merchant_id | BIGINT | × | √ | 商家ID，外键关联tb_merchant
+order_amount | DECIMAL(10,2) | × | √ | 订单总金额
+pay_type | TINYINT | × | × | 支付方式：1-微信，2-支付宝
+pay_status | TINYINT | × | √ | 支付状态：0-待支付，1-已支付，2-支付失败
+order_status | TINYINT | × | √ | 订单状态：0-待支付，1-待发货，2-待收货，3-已完成，4-售后中，5-已取消
+logistics_no | VARCHAR(50) | × | × | 物流单号
+logistics_company | VARCHAR(30) | × | × | 快递公司
+address_id | BIGINT | × | √ | 收货地址ID，外键关联tb_address
+create_time | DATETIME | × | √ | 订单创建时间
+pay_time | DATETIME | × | × | 支付时间
+deliver_time | DATETIME | × | × | 发货时间
+finish_time | DATETIME | × | × | 完成时间
+--- 表格结束 ---
+
+
+--- 表格 7 ---
+字段名 | 数据类型 | 主键 | 非空 | 注释
+item_id | BIGINT | √ | √ | 详情ID，自增
+order_id | VARCHAR(32) | × | √ | 订单号，外键关联tb_order
+goods_id | BIGINT | × | √ | 商品ID，外键关联tb_goods
+goods_spec | VARCHAR(50) | × | × | 商品规格
+goods_num | INT | × | √ | 商品数量
+goods_price | DECIMAL(10,2) | × | √ | 商品单价（下单时价格）
+subtotal | DECIMAL(10,2) | × | √ | 小计金额（数量*单价）
+--- 表格结束 ---
+
+
+--- 表格 8 ---
+字段名 | 数据类型 | 主键 | 非空 | 注释
+address_id | BIGINT | √ | √ | 地址ID，自增
+user_id | BIGINT | × | √ | 用户ID，外键关联tb_user
+receiver | VARCHAR(20) | × | √ | 收货人
+phone | VARCHAR(11) | × | √ | 联系电话
+province | VARCHAR(20) | × | √ | 省份
+city | VARCHAR(20) | × | √ | 城市
+area | VARCHAR(20) | × | √ | 区县
+detail_address | VARCHAR(100) | × | √ | 详细地址
+is_default | TINYINT | × | √ | 是否默认：0-否，1-是
+create_time | DATETIME | × | √ | 创建时间
+--- 表格结束 ---
+
+
+--- 表格 9 ---
+字段名 | 数据类型 | 主键 | 非空 | 注释
+collect_id | BIGINT | √ | √ | 收藏ID，自增
+user_id | BIGINT | × | √ | 用户ID，外键关联tb_user
+goods_id | BIGINT | × | √ | 商品ID，外键关联tb_goods
+collect_time | DATETIME | × | √ | 收藏时间
+联合唯一索引 | user_id + goods_id | × | × | 防止用户重复收藏同一商品
+--- 表格结束 ---
+
+
+--- 表格 10 ---
+字段名 | 数据类型 | 主键 | 非空 | 注释
+evaluate_id | BIGINT | √ | √ | 评价ID，自增
+order_id | VARCHAR(32) | × | √ | 订单号，外键关联tb_order，唯一
+user_id | BIGINT | × | √ | 用户ID，外键关联tb_user
+merchant_id | BIGINT | × | √ | 商家ID，外键关联tb_merchant
+goods_id | BIGINT | × | √ | 商品ID，外键关联tb_goods
+score | TINYINT | × | √ | 评分（1-5星）
+content | VARCHAR(500) | × | × | 评价内容
+image_url | VARCHAR(255) | × | × | 评价图片URL
+evaluate_time | DATETIME | × | √ | 评价时间
+--- 表格结束 ---
+
+
+--- 表格 11 ---
+字段名 | 数据类型 | 主键 | 非空 | 注释
+after_sale_id | BIGINT | √ | √ | 售后ID，自增
+order_id | VARCHAR(32) | × | √ | 订单号，外键关联tb_order，唯一
+user_id | BIGINT | × | √ | 用户ID，外键关联tb_user
+merchant_id | BIGINT | × | √ | 商家ID，外键关联tb_merchant
+after_sale_type | TINYINT | × | √ | 售后类型：1-退款，2-换货
+reason | VARCHAR(255) | × | √ | 申请原因
+handle_status | TINYINT | × | √ | 处理状态：0-待处理，1-处理中，2-已同意，3-已驳回，4-已完成
+handle_result | VARCHAR(255) | × | × | 处理结果/驳回原因
+apply_time | DATETIME | × | √ | 申请时间
+handle_time | DATETIME | × | × | 处理时间
+--- 表格结束 ---
+
+
+--- 表格 12 ---
+用例编号 | 测试模块 | 测试功能 | 测试步骤 | 预期结果 | 实际结果 | 测试状态
+U001 | 用户模块 | 用户注册（手机号） | 1. 进入注册页面，输入未注册手机号；2. 点击获取验证码，输入正确验证码；3. 设置密码，提交注册 | 注册成功，跳转到登录页面，数据库中新增用户记录，状态为正常 | 与预期结果一致 | 通过
+U002 | 用户模块 | 商品下单（库存充足） | 1. 用户登录，选择商品，填写数量（≤库存）；2. 加入购物车，结算；3. 提交订单 | 订单创建成功，库存扣减正确，数据库中新增订单与订单详情记录，状态为待支付 | 与预期结果一致 | 通过
+U003 | 用户模块 | 商品下单（库存不足） | 1. 用户登录，选择商品，填写数量（>库存）；2. 加入购物车，结算；3. 提交订单 | 提示“商品库存不足”，订单创建失败，库存无变化 | 与预期结果一致 | 通过
+U004 | 用户模块 | 订单支付（微信） | 1. 进入待支付订单页面；2. 选择微信支付，扫码完成支付 | 支付成功，订单状态更新为待发货，向用户与商家发送支付成功通知 | 与预期结果一致 | 通过
+M001 | 商家模块 | 商品发布 | 1. 商家登录，进入商品发布页面；2. 填写商品信息，上传图片；3. 提交审核 | 商品发布成功，数据库中新增商品记录，审核状态为待审核，上下架状态为下架 | 与预期结果一致 | 通过
+M002 | 商家模块 | 订单发货 | 1. 商家查看待发货订单；2. 填写物流单号与快递公司，点击发货 | 订单状态更新为待收货，物流信息保存成功，向用户发送发货通知 | 与预期结果一致 | 通过
+A001 | 管理员模块 | 商家资质审核（通过） | 1. 管理员登录，查看待审核商家列表；2. 点击审核，选择通过，提交 | 商家状态更新为正常，可登录商家后台 | 与预期结果一致 | 通过
+A002 | 管理员模块 | 商品审核（驳回） | 1. 管理员登录，查看待审核商品列表；2. 点击审核，选择驳回，填写原因，提交 | 商品审核状态更新为驳回，商家后台可查看驳回原因 | 与预期结果一致 | 通过
+P001 | 性能模块 | 商品浏览接口并发测试 | 用JMeter模拟200用户并发访问商品浏览接口，持续10分钟 | 接口平均响应时间≤500ms，无请求失败，系统运行正常 | 接口平均响应时间380ms，无请求失败 | 通过
+S001 | 安全模块 | 密码加密验证 | 1. 用户注册设置密码；2. 查看数据库中password字段的值 | 密码以密文形式存储，无明文显示 | 密码为BCrypt加密密文 | 通过
+S002 | 安全模块 | SQL注入测试 | 在商品搜索框输入“' or 1=1 --”，点击搜索 | 搜索结果正常，无数据库报错，系统能够抵御SQL注入 | 搜索结果为空，无报错 | 通过
+--- 表格结束 ---
